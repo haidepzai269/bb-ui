@@ -1,0 +1,43 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Check and build
+    runs-on: [self-hosted, Linux, X64]
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # The Linux runners share one user: give each its own Vite+ so parallel jobs cannot
+      # install over each other.
+      - name: Use this runner's own Vite+
+        run: echo "VP_HOME=$RUNNER_TOOL_CACHE/vite-plus" >> "$GITHUB_ENV"
+
+      - name: Set up Vite+
+        uses: voidzero-dev/setup-vp@12ac3887d08942687c0a9b09c59b320aacd7bf11 # v1.22.1
+        with:
+          node-version-file: .node-version
+
+      - name: Check
+        run: vp check
+
+      - name: Build
+        run: vp run -r build

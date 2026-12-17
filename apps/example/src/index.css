@@ -1,0 +1,10 @@
+@import "@pp-techs/bb-ui/globals.css";
+
+/* The example's own classes. */
+@source "./";
+
+html,
+body,
+#root {
+  min-height: 100svh;
+}

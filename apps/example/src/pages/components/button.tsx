@@ -1,0 +1,64 @@
+import { ArrowRightIcon, MailIcon, PlusIcon } from "lucide-react";
+import { Button } from "@pp-techs/bb-ui/components/button";
+import { Spinner } from "@pp-techs/bb-ui/components/spinner";
+
+import { DemoSection } from "../../components/demo-section";
+
+const variants = ["default", "secondary", "outline", "ghost", "destructive", "link"] as const;
+const sizes = ["xs", "sm", "default", "lg"] as const;
+const iconSizes = ["icon-xs", "icon-sm", "icon", "icon-lg"] as const;
+
+export function ButtonPage() {
+  return (
+    <>
+      <DemoSection title="Button" description="Six variants; every one is also shown disabled.">
+        {variants.map((variant) => (
+          <Button key={variant} variant={variant}>
+            {variant}
+          </Button>
+        ))}
+        <div className="flex basis-full flex-wrap gap-3">
+          {variants.map((variant) => (
+            <Button key={variant} variant={variant} disabled>
+              {variant}
+            </Button>
+          ))}
+        </div>
+      </DemoSection>
+      <DemoSection title="Button sizes" description="Four text sizes and four square icon sizes.">
+        {sizes.map((size) => (
+          <Button key={size} size={size}>
+            {size}
+          </Button>
+        ))}
+        <div className="flex basis-full flex-wrap items-center gap-3">
+          {iconSizes.map((size) => (
+            <Button key={size} size={size} variant="outline" aria-label={size}>
+              <PlusIcon />
+            </Button>
+          ))}
+        </div>
+      </DemoSection>
+      <DemoSection
+        title="Button with icons and states"
+        description="An icon marks its side with `data-icon`; a spinner shows work in progress."
+      >
+        <Button>
+          <MailIcon data-icon="inline-start" />
+          Send email
+        </Button>
+        <Button variant="outline">
+          Continue
+          <ArrowRightIcon data-icon="inline-end" />
+        </Button>
+        <Button disabled>
+          <Spinner data-icon="inline-start" />
+          Saving
+        </Button>
+        <Button variant="outline" aria-invalid>
+          Invalid
+        </Button>
+      </DemoSection>
+    </>
+  );
+}

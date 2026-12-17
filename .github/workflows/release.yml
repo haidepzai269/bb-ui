@@ -1,0 +1,54 @@
+name: Release
+
+# Publishes @pp-techs/bb-ui to GitHub Packages. Every push to main builds the package and runs
+# `changeset publish`, which publishes only versions the registry does not have yet and tags them.
+# To release: run `vp run changeset version` in a branch, merge the result, and this workflow does the rest.
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    name: Publish
+    runs-on: [self-hosted, Linux, X64]
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      packages: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: true
+
+      - name: Use this runner's own Vite+
+        run: echo "VP_HOME=$RUNNER_TOOL_CACHE/vite-plus" >> "$GITHUB_ENV"
+
+      - name: Set up Vite+
+        uses: voidzero-dev/setup-vp@12ac3887d08942687c0a9b09c59b320aacd7bf11 # v1.22.1
+        with:
+          node-version-file: .node-version
+
+      - name: Check
+        run: vp check
+
+      - name: Publish
+        env:
+          NODE_AUTH_TOKEN: ${{ github.token }}
+        run: |
+          printf '%s\n' \
+            '@pp-techs:registry=https://npm.pkg.github.com' \
+            '//npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}' >> "$HOME/.npmrc"
+          vp run release
+
+      - name: Push tags
+        run: git push --tags
