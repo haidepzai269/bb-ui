@@ -1,0 +1,90 @@
+<!-- Copied from docs/theming.md by scripts/sync-skill.mjs; edit the original. -->
+
+# Theming
+
+All colour, shape and type decisions are CSS variables in `@pp-techs/bb-ui/globals.css`. Components read them through Tailwind's theme (`bg-background`, `text-muted-foreground`, `rounded-xl`, `font-sans`…), so changing a variable restyles every component.
+
+## The default theme
+
+One theme ships, with a light and a `.dark` variant. It is the layout of Claude's palette in a barely cool grey (hue 247), with a blue primary (`#2980b9`) as the one colour that stands out.
+
+Colour tokens (each also has a `-foreground` text colour where it is a surface):
+
+| Token                       | Used for                                                         |
+| --------------------------- | ---------------------------------------------------------------- |
+| `background` / `foreground` | The page and its text.                                           |
+| `card`, `popover`           | Raised surfaces; `popover` also backs dialogs, menus and sheets. |
+| `primary`                   | The main action and focus accents.                               |
+| `secondary`                 | Quiet filled controls and chat bubbles.                          |
+| `muted`, `muted-foreground` | Subtle surfaces and secondary text.                              |
+| `accent`                    | Hover and selected rows in menus and lists.                      |
+| `destructive`               | Dangerous actions and errors.                                    |
+| `border`, `input`, `ring`   | Hairlines, field outlines and fills, focus ring.                 |
+| `chart-1` … `chart-5`       | Data colours.                                                    |
+| `sidebar` and `sidebar-*`   | The sidebar's own surface, text, accent, border and ring.        |
+
+Colours are `oklch(...)` values. Keep the same colour space when you change one so light and dark stay comparable.
+
+## Radius
+
+`--radius` is the base corner size (default `0.3125rem`). The components use multiples of it (`rounded-md` is 0.8x, `rounded-xl` 1.4x, `rounded-4xl` 2.6x), so one number rounds the whole kit: `0` gives square corners, `0.75rem` very round ones.
+
+## Fonts and text size
+
+| Variable              | Default                 | Controls                                           |
+| --------------------- | ----------------------- | -------------------------------------------------- |
+| `--app-font-sans`     | Geist Variable          | `font-sans`: the interface                         |
+| `--app-font-mono`     | Geist Mono Variable     | `font-mono`: code                                  |
+| `--app-font-response` | Source Serif 4 Variable | `font-response`: long reading text such as replies |
+| `--font-scale`        | `1`                     | Every Tailwind text size is multiplied by it       |
+| `--transcript-width`  | `48rem`                 | `max-w-transcript`: the width of a conversation    |
+
+Set them on `:root` (or on `<html>` from JavaScript, which is how an app can offer "bigger text").
+
+## Dark mode
+
+Dark mode is the `.dark` class on an ancestor, usually `<html>` (`@custom-variant dark (&:is(.dark *))`). Use `dark:` utilities in app code as usual. Toggle it with `next-themes` (see getting-started.md).
+
+## Making your own theme
+
+Override the variables after the import. Anything you leave out keeps the default.
+
+```css
+@import "@pp-techs/bb-ui/globals.css";
+
+:root {
+  --primary: oklch(0.55 0.2 150);
+  --primary-foreground: oklch(0.985 0 0);
+  --ring: oklch(0.55 0.2 150);
+  --radius: 0.5rem;
+}
+
+.dark {
+  --primary: oklch(0.7 0.17 150);
+  --ring: oklch(0.7 0.17 150);
+}
+```
+
+Rules that keep it readable:
+
+- Change `primary`, `ring` and `sidebar-primary` together; the focus ring and the main button should agree.
+- Keep text on a surface at 4.5:1 contrast (3:1 for large text and icons). Check every `*-foreground` you change, in both modes.
+- Dark `secondary` is deliberately a lifted grey, not near-white, because chat bubbles and filled controls use it.
+- Do not edit the package's CSS or components in an app. If the default has to change for everyone, change it in this repository (contributing.md).
+
+## Switching themes at run time
+
+The kit has the variables, not the picker. To offer several themes, set the variables from JavaScript on `<html>` (inline style) and clear them to go back to the default. pp-agent does exactly this for its colour presets (a chosen preset sets `--background`, `--primary`, `--radius`, … as inline styles, over light or dark), with the preset list, a preview and the corner-rounding slider living in the app, not in this package.
+
+**Not in the package yet:** a `ThemeProvider` with presets, the preset list (pp-agent uses the tweakcn collection), a preview component, or display settings (font, text size, width) with persistence. Until they move here, an app that wants them copies the approach from pp-agent: `apps/web/src/components/theme-provider.tsx`, `lib/theme-presets.ts`, `lib/display-settings.ts`.
+
+## App-provided hooks
+
+Some components adapt to mobile keyboards and notches when the app defines these. Without them nothing breaks, the fallbacks apply.
+
+| Hook                                                   | Meaning                                                                                |
+| ------------------------------------------------------ | -------------------------------------------------------------------------------------- |
+| `--keyboard-height` (default `0`)                      | How much of the page the on-screen keyboard covers; dialogs and sidebar move up by it. |
+| `--safe-bottom`                                        | Bottom safe-area inset, for sheets and panes that reach the screen edge.               |
+| `data-keyboard-motion` on `:root` + `.keyboard-motion` | Turns on the transition that follows the keyboard.                                     |
+| `data-keyboard="open"` on `:root`                      | Lets the command palette sit at the top while the keyboard is open.                    |

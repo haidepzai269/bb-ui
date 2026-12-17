@@ -1,0 +1,80 @@
+# UI guidelines
+
+Rules for screens built with the kit. They exist so that products from different repositories look and behave the same. Each rule says why, so you can judge the cases it does not cover.
+
+## Buttons
+
+- **One main action per view.** `default` is the single thing we want people to do next. Two filled buttons side by side make people stop and read.
+- **Quiet actions** use `secondary` (filled) or `outline`. **Toolbars, icon buttons and close buttons** use `ghost`: they stay out of the way until hovered.
+- **Destructive** (`destructive`) is for actions that lose data. Pair it with a confirm dialog; never make it the default focus of that dialog.
+- **Never add your own background classes** (`bg-secondary`, `bg-muted`, `bg-red-500`) to a button. The variants already carry the colour and its hover and dark-mode pair; a one-off class breaks the theme the day someone changes it. If no variant fits, ask for a new variant in this repository.
+- **Icon-only buttons need a name.** Use `size="icon-sm"` (or `icon`) and an `aria-label` or a `sr-only` text, plus a `Tooltip` when the icon is not obvious.
+- **Close buttons** (the X in a dialog, sheet or banner) are `variant="ghost"`, `size="icon-sm"`, with no background. `DialogContent` and `SheetContent` already render one; only write your own for banners and custom panels.
+- Show progress inside the button (`Spinner` and `disabled`) rather than moving the layout.
+
+## Dialogs and sheets
+
+- A **dialog** interrupts: use it for a decision or a short form. A **sheet** keeps the page visible: use it for details and longer forms. If the content is a page, make it a page.
+- Always give `DialogTitle` / `SheetTitle` (and a description when it helps). They name the dialog for screen readers; hide with `sr-only` if the design has no visible title.
+- Footer buttons: the main action on the right, cancel to its left. Name the buttons with verbs that say the outcome ("Delete project", not "OK").
+- Hide the corner close button (`showCloseButton={false}`) only when the footer already has an explicit cancel and the dialog is a confirmation.
+- Do not stack dialogs. If a dialog needs another one, the flow wants a page or a sheet.
+
+## Forms
+
+- Build forms with `Field`: a `FieldLabel`, the control, then `FieldDescription` and `FieldError`. This links the label, hint and error to the control for assistive technology.
+- Every control has a visible label. Placeholders are examples, not labels.
+- Validate on submit and on blur, not on every keystroke. Put the error under the field, in `FieldError`, and say how to fix it.
+- Use `InputGroup` when a control needs an icon, unit or button inside it; do not position them by hand.
+- Prefer the right control to a long explanation: `Switch` for settings that apply at once, `Checkbox` for choices submitted later, `RadioGroup` for 2-5 exclusive options, `Select` for more, `Command` for many.
+
+## Lists and empty states
+
+- Rows of things (files, people, settings) are `Item`s inside an `ItemGroup`. It gives the hairline list look and the right accessibility roles.
+- A view with no data uses `Empty`: say what is missing, then give the action that fixes it. Never leave a blank area.
+- Known layout while loading: `Skeleton` in the shape of the content. Unknown wait: `Spinner`. Do not show both.
+
+## Feedback
+
+- Result of an action the person just took: a toast (`sonner`). Keep it to one sentence; errors say what to do next.
+- A state that stays (a connection is down, a trial ended): `Alert` in the page, not a toast that disappears.
+- Never rely on colour alone to say "error" or "success": pair it with an icon or words.
+
+## Layout and spacing
+
+- Use the Tailwind scale; stay on `gap-2`, `gap-3`, `gap-4`, `gap-6` inside a view and `p-4` / `p-6` for surfaces, so screens line up with the components.
+- Use `rounded-*` utilities, never fixed pixel radii. They scale with `--radius`, so a theme can round the whole product at once.
+- Use theme colours (`bg-card`, `text-muted-foreground`, `border-border`), never hex or Tailwind palette colours (`text-gray-500`). Theme colours follow dark mode and custom themes; palette colours do not.
+- Text sizes come from the Tailwind scale (`text-sm`, `text-base`); they follow the person's text-size setting through `--font-scale`. Do not set `px` font sizes.
+
+## Accessibility
+
+- Everything works with the keyboard: tab order follows reading order, and the focus ring (`ring`) is never removed. Components built on Base UI handle focus trapping, arrow keys and `Escape`; do not rebuild them with plain `div`s.
+- Text contrast 4.5:1, large text and icons 3:1, in light and dark. Muted text is for secondary information only.
+- Targets are at least 32 px tall on desktop (the default button) and larger on touch screens.
+- Respect reduced motion: do not add animations that cannot be turned off with `motion-reduce:`.
+
+## Texts and translation
+
+- Plain language for non-developers: "Choose a folder", not "Select directory path". Avoid jargon in labels and errors; say what happened and what the person can do.
+- Sentence case everywhere ("Save changes"), no full stops on buttons and labels.
+- Components never hard-code the text they render for screen readers and tooltips (close, copy, loading, toggle sidebar…). Those come from `UiLabelsProvider` in `@pp-techs/bb-ui/components/ui-labels`, English by default. In an app with translations, build the labels from your i18n and wrap the app once:
+
+```tsx
+<UiLabelsProvider labels={{ ...defaultUiLabels, close: t("common.close"), copy: t("common.copy") }}>
+  <App />
+</UiLabelsProvider>
+```
+
+- Single exceptions go through props such as `closeLabel` on `DialogContent`.
+
+## Do and don't, in short
+
+| Do                                              | Don't                                                    |
+| ----------------------------------------------- | -------------------------------------------------------- |
+| `<Button variant="ghost" size="icon-sm">` for X | `<Button className="bg-secondary">` or a bare `<button>` |
+| Theme tokens: `bg-card`, `text-foreground`      | `bg-[#fafafa]`, `text-gray-700`                          |
+| `Field` + `FieldError` for forms                | A `div` with a red `span`                                |
+| `Item` rows, `Empty` for no data                | Hand-built list rows, a blank panel                      |
+| `rounded-xl` and friends                        | `rounded-[10px]`                                         |
+| Import `@pp-techs/bb-ui/components/button`      | Copy a component file into the app and edit it           |

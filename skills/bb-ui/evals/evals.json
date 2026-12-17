@@ -1,0 +1,56 @@
+{
+  "skill_name": "bb-ui",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "this vite react app (acme-admin) doesn't use any ui library yet. we want it on our PP ui kit, @pp-techs/bb-ui (it's on github packages). set it up so I can start building screens with it: dark mode following the system, toasts, and swap the plain Save button in App for the kit's button. CI is .github/workflows/ci.yml with pnpm, make sure CI can still install. just edit the files, don't run installs.",
+      "expected_output": "Registry .npmrc, kit + tailwind deps, CSS import, providers, per-component imports, CI that can read the package without committing a token.",
+      "files": [],
+      "assertions": [
+        "The app's .npmrc contains the line @pp-techs:registry=https://npm.pkg.github.com",
+        "No file in the project contains a literal access token, and no project file relies on ${NODE_AUTH_TOKEN} (or any ${VAR}) being expanded inside the _authToken line",
+        "src/index.css imports @pp-techs/bb-ui/globals.css",
+        "package.json depends on @pp-techs/bb-ui, tailwindcss and @tailwindcss/vite, and vite.config.ts uses the tailwindcss plugin",
+        "Dark mode is set up with next-themes using attribute=\"class\" (or an equivalent .dark class toggle) following the system theme",
+        "Components are imported per path (@pp-techs/bb-ui/components/<name>), never from the bare package name",
+        "The CI workflow grants packages: read and supplies the token through a file outside the checkout (e.g. NPM_CONFIG_USERCONFIG under RUNNER_TEMP), not by appending to the repository's .npmrc",
+        "pnpm-workspace.yaml gets minimumReleaseAgeExclude covering @pp-techs/*",
+        "The Save button in App.tsx is replaced by the kit's Button"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "in the acme-admin app (already on our PP kit), add a Delete button to the project card. it should open a confirm dialog before deleting, and after confirming show a little success message. also add a dismissible info banner at the top of the page (\"New: projects can now be archived\") with an X button to close it. don't run installs, just edit the code.",
+      "expected_output": "Dialog with title, destructive confirm, cancel; toast; banner with ghost icon close button; no bg classes on buttons.",
+      "files": [],
+      "assertions": [
+        "The confirm uses the kit's Dialog (or AlertDialog-like kit parts) with a DialogTitle",
+        "The delete/confirm button uses variant=\"destructive\" and the cancel button a non-filled variant (outline, ghost or secondary)",
+        "The banner's close X is a kit Button with variant=\"ghost\" and an icon size (icon-sm or icon), with no bg-* class",
+        "The banner close button has an accessible name (aria-label or sr-only text)",
+        "No Button in the changed code has a background utility class (bg-*) in its className",
+        "Success feedback after deleting uses a toast from sonner (not an inline hand-built message div)",
+        "Dialog trigger composition uses the render prop, not asChild",
+        "All kit imports are per component path (@pp-techs/bb-ui/components/<name>); no new bare <button> elements for these actions",
+        "Dialog footer button labels say the outcome (e.g. \"Delete project\") rather than just \"OK\" or \"Yes\""
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "in acme-admin (on our PP kit) add a Settings page section with a form: display name (required), a toggle for email notifications, and a role dropdown (admin / editor / viewer). show an error under the name if it's empty when saving. also our brand is green now, make the primary color green everywhere in the app and make the corners a bit rounder, in both light and dark mode. don't run installs.",
+      "expected_output": "Form built from Field parts, switch, select, FieldError; theme overrides in CSS for :root and .dark.",
+      "files": [],
+      "assertions": [
+        "The form uses the kit's Field, FieldLabel and FieldError (or FieldDescription) parts, with a visible label for each control",
+        "The notifications toggle is the kit's Switch and the role dropdown is the kit's Select",
+        "The empty-name error is rendered under the field through FieldError",
+        "The green brand color is set by overriding CSS variables in index.css (not by adding bg-green-* / text-green-* classes in components)",
+        "--primary is overridden for both :root and .dark",
+        "--ring (and --sidebar-primary) are changed together with --primary",
+        "The corner rounding is changed via --radius, not by fixed rounded-[Npx] classes",
+        "Colors in the override use oklch (the kit's color space) and the primary-foreground keeps readable contrast",
+        "No hex colors or Tailwind palette colors (text-gray-500, bg-green-600\u2026) are used in the new component code"
+      ]
+    }
+  ]
+}

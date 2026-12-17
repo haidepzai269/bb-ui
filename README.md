@@ -4,7 +4,8 @@ PP Techs UI kit: [shadcn](https://ui.shadcn.com) components on [Base UI](https:/
 
 - `packages/ui`: the package.
 - `apps/example`: a web app that shows every component and block. Run it with `vp run dev`.
-- `docs/`: conventions and how this kit differs from stock shadcn.
+- `docs/`: guides for using, theming and contributing; start at [docs/README.md](docs/README.md).
+- `skills/bb-ui`: an agent skill with the integration steps and UI rules.
 
 ## Use it in an app
 

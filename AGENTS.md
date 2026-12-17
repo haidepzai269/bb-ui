@@ -1,6 +1,6 @@
 # bb-ui
 
-PP Techs UI kit, published as `@pp-techs/bb-ui` (GitHub Packages). `packages/ui` is the package, `apps/example` shows every component and block. Read `docs/conventions.md` before changing a component.
+PP Techs UI kit, published as `@pp-techs/bb-ui` (GitHub Packages). `packages/ui` is the package, `apps/example` shows every component and block. Read `docs/contributing.md` before changing a component and `docs/ui-guidelines.md` for the UI rules; `skills/bb-ui/SKILL.md` repeats them for consumers.
 
 # Using Vite+, the Unified Toolchain for the Web
 
@@ -14,3 +14,4 @@ This project uses Vite+ (`vp`). Run `vp help` for commands; docs are at `node_mo
 - When files change, check whether a `.changeset` is needed: any change a consumer of the package can notice.
 - Close buttons on dialogs and sheets are `variant="ghost"` with no `bg-*` classes.
 - Files in `packages/ui/src` import each other with relative paths.
+- When a rule or behaviour changes, update the matching page in `docs/` and `skills/bb-ui/SKILL.md` in the same change.

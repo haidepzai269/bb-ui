@@ -15,7 +15,8 @@
     "ready": "vp check && vp run -r build",
     "changeset": "changeset",
     "release": "vp run @pp-techs/bb-ui#build && changeset publish",
-    "prepare": "vp config"
+    "prepare": "vp config",
+    "sync-skill": "node scripts/sync-skill.mjs"
   },
   "devDependencies": {
     "@changesets/cli": "catalog:",
