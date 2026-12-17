@@ -1,6 +1,6 @@
 {
   "name": "@pp-techs/bb-ui",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "PP Techs UI kit: shadcn components on Base UI, theme tokens and chat blocks.",
   "license": "UNLICENSED",
   "repository": {
@@ -46,9 +46,13 @@
     "class-variance-authority": "catalog:",
     "cmdk": "catalog:",
     "cn": "catalog:",
+    "embla-carousel-react": "catalog:",
+    "input-otp": "catalog:",
     "lucide-react": "catalog:",
     "next-themes": "catalog:",
     "react-day-picker": "catalog:",
+    "react-resizable-panels": "catalog:",
+    "recharts": "catalog:",
     "shadcn": "catalog:",
     "sonner": "catalog:",
     "tw-animate-css": "catalog:"
