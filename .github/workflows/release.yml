@@ -45,9 +45,11 @@ jobs:
         env:
           NODE_AUTH_TOKEN: ${{ github.token }}
         run: |
-          printf '%s\n' \
-            '@pp-techs:registry=https://npm.pkg.github.com' \
-            '//npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}' >> "$HOME/.npmrc"
+          # A project .npmrc beats whatever the shared runner user has in ~/.npmrc.
+          {
+            echo "@pp-techs:registry=https://npm.pkg.github.com"
+            echo "//npm.pkg.github.com/:_authToken=$NODE_AUTH_TOKEN"
+          } > "$GITHUB_WORKSPACE/.npmrc"
           vp run release
 
       - name: Push tags
