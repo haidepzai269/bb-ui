@@ -19,7 +19,7 @@ concurrency:
 jobs:
   publish:
     name: Publish
-    runs-on: [self-hosted, Linux, X64]
+    runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
       contents: write
@@ -29,9 +29,6 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: true
-
-      - name: Use this runner's own Vite+
-        run: echo "VP_HOME=$RUNNER_TOOL_CACHE/vite-plus" >> "$GITHUB_ENV"
 
       - name: Set up Vite+
         uses: voidzero-dev/setup-vp@12ac3887d08942687c0a9b09c59b320aacd7bf11 # v1.22.1
@@ -45,7 +42,7 @@ jobs:
         env:
           NODE_AUTH_TOKEN: ${{ github.token }}
         run: |
-          # A project .npmrc beats whatever the shared runner user has in ~/.npmrc.
+          # The project .npmrc is read before any user-level one.
           {
             echo "@pp-techs:registry=https://npm.pkg.github.com"
             echo "//npm.pkg.github.com/:_authToken=$NODE_AUTH_TOKEN"
