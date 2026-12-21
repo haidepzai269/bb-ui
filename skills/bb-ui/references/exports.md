@@ -7,6 +7,7 @@ Import from `@pp-techs/bb-ui/components/<file>`. Only these names exist; a compo
 - `accordion`: Accordion, AccordionItem, AccordionTrigger, AccordionContent
 - `alert-dialog`: AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogMedia, AlertDialogOverlay, AlertDialogPortal, AlertDialogTitle, AlertDialogTrigger
 - `alert`: Alert, AlertTitle, AlertDescription, AlertAction
+- `app-shell`: AppShell, AppShellContent, AppShellHeader, AppShellHeaderActions, AppShellMain, AppShellSidebar
 - `aspect-ratio`: AspectRatio
 - `attachment`: Attachment, AttachmentGroup, AttachmentMedia, AttachmentContent, AttachmentTitle, AttachmentDescription, AttachmentActions, AttachmentAction, AttachmentTrigger
 - `avatar`: Avatar, AvatarImage, AvatarFallback, AvatarGroup, AvatarGroupCount, AvatarBadge
@@ -22,7 +23,7 @@ Import from `@pp-techs/bb-ui/components/<file>`. Only these names exist; a compo
 - `checkbox`: Checkbox
 - `code-block`: CodeBlock, CodeBlockHeader, CodeBlockTitle, CodeBlockActions, CodeBlockCopyButton, CodeBlockContent, CodeBlockLine, CodeBlockFooter
 - `collapsible`: Collapsible, CollapsibleTrigger, CollapsibleContent
-- `combobox`: Combobox, ComboboxInput, ComboboxContent, ComboboxList, ComboboxItem, ComboboxGroup, ComboboxLabel, ComboboxCollection, ComboboxEmpty, ComboboxSeparator, ComboboxChips, ComboboxChip, ComboboxChipsInput, ComboboxTrigger, ComboboxValue, useComboboxAnchor
+- `combobox`: Combobox, ComboboxInput, ComboboxContent, ComboboxList, ComboboxItem, ComboboxGroup, ComboboxLabel, ComboboxCollection, ComboboxEmpty, ComboboxSeparator, ComboboxChips, ComboboxChip, ComboboxChipsInput, ComboboxTrigger, ComboboxClear, ComboboxValue, useComboboxAnchor
 - `command`: Command, CommandDialog, CommandInput, CommandList, CommandEmpty, CommandGroup, CommandItem, CommandShortcut, CommandSeparator
 - `context-menu`: ContextMenu, ContextMenuTrigger, ContextMenuContent, ContextMenuItem, ContextMenuCheckboxItem, ContextMenuRadioItem, ContextMenuLabel, ContextMenuSeparator, ContextMenuShortcut, ContextMenuGroup, ContextMenuPortal, ContextMenuSub, ContextMenuSubContent, ContextMenuSubTrigger, ContextMenuRadioGroup
 - `dialog`: Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogOverlay, DialogPortal, DialogTitle, DialogTrigger
@@ -44,6 +45,7 @@ Import from `@pp-techs/bb-ui/components/<file>`. Only these names exist; a compo
 - `message`: MessageGroup, Message, MessageAvatar, MessageContent, MessageFooter, MessageHeader
 - `native-select`: NativeSelect, NativeSelectOptGroup, NativeSelectOption
 - `navigation-menu`: NavigationMenu, NavigationMenuContent, NavigationMenuIndicator, NavigationMenuItem, NavigationMenuLink, NavigationMenuList, NavigationMenuTrigger, navigationMenuTriggerStyle, NavigationMenuPositioner
+- `page-header`: PageHeader, PageHeaderBack
 - `pagination`: Pagination, PaginationContent, PaginationEllipsis, PaginationItem, PaginationLink, PaginationNext, PaginationPrevious
 - `popover`: Popover, PopoverContent, PopoverDescription, PopoverHeader, PopoverTitle, PopoverTrigger
 - `progress`: Progress, ProgressTrack, ProgressIndicator, ProgressLabel, ProgressValue

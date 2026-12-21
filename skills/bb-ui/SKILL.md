@@ -21,7 +21,7 @@ Needs React 19, Tailwind CSS 4, Vite (the tested bundler).
 
 1. **Registry.** Commit `@pp-techs:registry=https://npm.pkg.github.com` in the app's `.npmrc`. Installing needs a token even though the package is public: the developer puts `//npm.pkg.github.com/:_authToken=<token>` in `~/.npmrc` (`gh auth token` or a PAT with `read:packages`). Write the literal token there: pnpm does not expand `${VARS}` in that line. Never put a token in a file that is committed. Do not edit the user's `~/.npmrc` yourself; tell them the line to add.
 2. **pnpm release-age guard.** If `pnpm-workspace.yaml` sets `minimumReleaseAge`, add `minimumReleaseAgeExclude: ["@pp-techs/*"]`, or a fresh release will not install.
-3. **Install.** `@pp-techs/bb-ui` pinned to a real range such as `^0.1.0` (not `latest`; take the newest from the GitHub package page if you can see it), plus `tailwindcss` and `@tailwindcss/vite` if missing. Use the repository's package manager (`vp add` in Vite+ repos, otherwise pnpm).
+3. **Install.** `@pp-techs/bb-ui` pinned to a real range such as `^0.1.0` (not `latest`; take the newest from the GitHub package page if you can see it), plus `tailwindcss` and `@tailwindcss/vite` if missing, and `recharts@^3` if the app uses `components/chart` (an optional peer). Use the repository's package manager (`vp add` in Vite+ repos, otherwise pnpm).
 4. **Theme.** In the main CSS file: `@import "@pp-techs/bb-ui/globals.css";` once. It brings Tailwind, tokens, fonts and the class scanning for the components.
 5. **Providers** at the app root: `ThemeProvider` from `next-themes` with `attribute="class"`, `defaultTheme="system"`, `enableSystem` (dark mode is the `.dark` class), then `TooltipProvider` and `<Toaster />` from `@pp-techs/bb-ui/components/sonner` inside it.
 6. **Use it.** Import each component from its own path: `import { Button } from "@pp-techs/bb-ui/components/button"`. There is no barrel file. Helpers: `@pp-techs/bb-ui/lib/utils` (`cn`), `hooks/use-mobile`.
@@ -31,6 +31,12 @@ Needs React 19, Tailwind CSS 4, Vite (the tested bundler).
 ## Build screens
 
 Follow these. Each has a reason; when a case is not covered, apply the reason.
+
+**App shell and pages**
+
+- Console apps (Cloud Console, PP Base, PP Finance, AI Router) are framed by `AppShell` from `components/app-shell`: `AppShellSidebar` (inset, folds to icons) with the sidebar parts inside, then `AppShellMain` > `AppShellHeader` (3rem top bar with the toggle; breadcrumb as children, `AppShellHeaderActions` at the end) > `AppShellContent` (the only scrolling area, `max-w-6xl`, `width="wide"|"full"` for big tables). Do not hand-roll a `SidebarProvider` + `SidebarInset` + header: that is how apps drifted apart.
+- Every page starts with `PageHeader` from `components/page-header` (`title`, `description`, `actions`, `meta`, `leading`, `back={<PageHeaderBack render={<Link to="…" />}>…</PageHeaderBack>}`). It is compact by design (`text-base` title); never restyle it bigger.
+- Statuses: `Badge` `variant="success" | "warning" | "destructive" | "secondary"`, and `text-success` / `text-warning` for text. Never `emerald-*` or `amber-*`.
 
 **Buttons**
 
@@ -59,6 +65,8 @@ Follow these. Each has a reason; when a case is not covered, apply the reason.
 
 **Styling**
 
+- An app's main CSS is the kit import plus brand colours at most. Do not override surfaces (`--background`, `--card`, `--sidebar`), sizes or `[data-slot=…]` internals in an app; a change every app needs goes in the kit.
+
 - Theme tokens only: `bg-card`, `text-muted-foreground`, `border-border`. Never hex or palette colours (`text-gray-500`): they ignore dark mode and custom themes.
 - `rounded-*` utilities, never `rounded-[10px]`: they scale with `--radius`. Text sizes from the Tailwind scale (they follow `--font-scale`), no `px` font sizes. Spacing on the scale (`gap-2/3/4/6`, `p-4/6`).
 - Keyboard works everywhere and the focus ring stays. Base UI components already handle focus trapping and arrow keys; do not rebuild them from `div`s. Contrast 4.5:1 text, 3:1 large text and icons.
@@ -73,7 +81,7 @@ All colour, radius and font choices are CSS variables from `globals.css`. To res
 
 ## Review checklist for UI changes
 
-When reviewing or finishing a UI change, scan for: bare `<button>`/`<input>`/modal markup; `bg-*` on buttons; hex or palette colours; fixed radii or px font sizes; icon buttons without a name; dialogs without a title; forms without `Field`/labels; a blank area instead of `Empty`; a component file copied into the app; hard-coded strings where the app has i18n; light mode only (check dark too).
+When reviewing or finishing a UI change, scan for: a hand-rolled shell or page title instead of `AppShell`/`PageHeader`; theme or `[data-slot]` overrides in the app CSS; bare `<button>`/`<input>`/modal markup; `bg-*` on buttons; hex or palette colours; fixed radii or px font sizes; icon buttons without a name; dialogs without a title; forms without `Field`/labels; a blank area instead of `Empty`; a component file copied into the app; hard-coded strings where the app has i18n; light mode only (check dark too).
 
 ## Pitfalls
 
